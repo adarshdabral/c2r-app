@@ -38,6 +38,9 @@ services:
       # Set to "true" for a managed MySQL that requires TLS.
       - key: DB_SSL
         sync: false
+      # Verify the provider certificate (TiDB sslMode=VERIFY_IDENTITY).
+      - key: DB_SSL_REJECT_UNAUTHORIZED
+        value: "true"
       # Email (OTP / notifications) — optional but recommended.
       - key: EMAIL_HOST
         sync: false
