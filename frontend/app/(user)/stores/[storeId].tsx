@@ -205,7 +205,7 @@ function CapacitySection({ store }: { store: StoreDetails }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-[14px]">Today's Capacity</CardTitle>
+        <CardTitle className="text-[14px]">Today&apos;s Capacity</CardTitle>
       </CardHeader>
       <CardContent className="gap-4">
         <View className="flex-row">

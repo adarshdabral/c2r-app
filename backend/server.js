@@ -41,8 +41,15 @@ const app = express();
 /* ----------------------- MIDDLEWARE ----------------------- */
 
 // CORS
+// CORS_ORIGIN accepts a comma-separated list so the API stays reachable
+// across the dev machine's various LAN IPs (Wi-Fi/hotspot changes) plus
+// localhost/emulator origins, without editing this file per network.
+const corsOrigins = (process.env.CORS_ORIGIN || 'http://localhost:3000')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 app.use(cors({
-  origin: process.env.CORS_ORIGIN || 'http://localhost:3000',
+  origin: corsOrigins,
   credentials: true
 }));
 

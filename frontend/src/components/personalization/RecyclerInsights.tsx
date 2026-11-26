@@ -53,7 +53,7 @@ export function RecyclerInsights() {
         <View className="mt-5">
           <View className="mb-3 flex-row items-center gap-2">
             <Navigation size={16} color="#0d9488" />
-            <Text variant="h3">Today's route</Text>
+            <Text variant="h3">Today&apos;s route</Text>
           </View>
           <View className="gap-2">
             {route.map((stop, i) => (

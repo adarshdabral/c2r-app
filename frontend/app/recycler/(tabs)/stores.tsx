@@ -513,7 +513,7 @@ export default function RecyclerStoresScreen() {
         <EmptyState
           icon={StoreIcon}
           title="No stores yet"
-          description="You haven't added any stores yet."
+          description="You haven&apos;t added any stores yet."
           actionLabel="Add your first store"
           onAction={openCreate}
         />
@@ -619,7 +619,7 @@ export default function RecyclerStoresScreen() {
               <Surface variant="inset" className="gap-2 p-4">
                 <View className="flex-row items-center justify-between">
                   <Text className="text-[12px] text-muted-foreground">
-                    Today's intake
+                    Today&apos;s intake
                   </Text>
                   <Text className="text-[12px] text-muted-foreground">
                     {s.currentCapacityKg} / {s.dailyCapacityKg} kg · {remaining}{" "}

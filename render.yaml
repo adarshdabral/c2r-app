@@ -8,7 +8,7 @@
 # unreachable.
 services:
   - type: web
-    name: c2r-api
+    name: ctr-app
     runtime: node
     rootDir: backend
     plan: free

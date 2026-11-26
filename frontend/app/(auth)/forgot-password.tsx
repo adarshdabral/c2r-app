@@ -65,7 +65,7 @@ export default function ForgotPasswordScreen() {
                 <Text className="mt-1.5 text-center text-[14px] text-muted-foreground">
                   If an account exists for{" "}
                   <Text className="font-semibold text-foreground">{email}</Text>,
-                  we've sent a link to reset your password. The link expires in 1
+                  we&apos;ve sent a link to reset your password. The link expires in 1
                   hour.
                 </Text>
               </View>
@@ -80,7 +80,7 @@ export default function ForgotPasswordScreen() {
                   Reset your password
                 </Text>
                 <Text className="mt-1.5 text-[14px] text-muted-foreground">
-                  Enter your email and we'll send you a reset link.
+                  Enter your email and we&apos;ll send you a reset link.
                 </Text>
               </View>
 

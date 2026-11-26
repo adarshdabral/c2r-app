@@ -230,7 +230,7 @@ export default function RegisterScreen() {
               ) : (
                 <View className="rounded-xl bg-muted px-4 py-3">
                   <Text className="text-[12.5px] text-muted-foreground">
-                    You'll add your store location(s) after verifying your email.
+                    You&apos;ll add your store location(s) after verifying your email.
                   </Text>
                 </View>
               )}

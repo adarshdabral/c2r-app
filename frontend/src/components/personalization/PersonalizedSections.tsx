@@ -52,7 +52,7 @@ export function PersonalizedSections() {
             </View>
             <View className="min-w-0 flex-1">
               <Text className="text-[13.5px] font-bold" numberOfLines={1}>
-                You're going to {reminder.title}
+                You&apos;re going to {reminder.title}
               </Text>
               <Text variant="caption" numberOfLines={1}>
                 {reminder.scheduledDate}

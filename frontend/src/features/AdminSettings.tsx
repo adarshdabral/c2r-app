@@ -175,9 +175,9 @@ function RewardsSettings() {
           <View className="flex-row items-start gap-2 rounded-xl bg-chart-3/10 px-3.5 py-3">
             <AlertTriangle size={15} color="#e0a422" />
             <Text className="flex-1 text-[12px] text-chart-3">
-              The rewards ledger isn't configured on the server (REWARDS_LEDGER_URL /
+              The rewards ledger isn&apos;t configured on the server (REWARDS_LEDGER_URL /
               REWARDS_LEDGER_API_KEY). Points are still tracked locally; the on-chain mirror stays off
-              until it's set.
+              until it&apos;s set.
             </Text>
           </View>
         ) : null}

@@ -111,7 +111,7 @@ export default function ResetPasswordScreen() {
                   Set a new password
                 </Text>
                 <Text className="mt-1.5 text-[14px] text-muted-foreground">
-                  Choose a password you don't use anywhere else.
+                  Choose a password you don&apos;t use anywhere else.
                 </Text>
               </View>
 

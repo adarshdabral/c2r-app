@@ -466,7 +466,7 @@ function SecurityPanel() {
           </Text>
         </View>
         <Text className="mt-1 text-[13px] text-muted-foreground">
-          Use a password you don't reuse anywhere else.
+          Use a password you don&apos;t reuse anywhere else.
         </Text>
       </View>
 
