@@ -20,7 +20,8 @@ export type MapMarker = {
  *
  * Leaflet's JS/CSS are INLINED (see leaflet-inline.ts), not loaded from a CDN —
  * Android's WebView blocks remote scripts from inline HTML (why the map worked
- * on iOS but was blank on Android). The only network use left is the OSM tiles.
+ * on iOS but was blank on Android). The only network use left is the OSM tiles
+ * (keyless; CARTO now returns an "API key required" placeholder for every tile).
  * `invalidateSize()` after layout fixes the classic blank-Leaflet-until-resize.
  *
  * Bridge: web posts `ready` / `map_press` / `marker_press` / `error`; RN pushes
@@ -56,11 +57,13 @@ const HTML = `<!DOCTYPE html>
   function init(){
     if (!window.L){ post({ type:"error", message:"Leaflet failed to initialize" }); return; }
     try {
-      map = L.map("map", { zoomControl: true, attributionControl: false }).setView([20.5937,78.9629], 4);
-      // Carto Voyager — CORS-friendly, subdomained, keyless. OSM's own tile
-      // server is stricter and was blank in the Android WebView.
-      var tiles = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png", {
-        maxZoom: 19, subdomains: "abcd"
+      map = L.map("map", { zoomControl: true, attributionControl: true }).setView([20.5937,78.9629], 4);
+      // OpenStreetMap standard tiles — keyless. Attribution is required by
+      // the OSM tile policy, so it is shown in the corner of the map.
+      var tiles = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        subdomains: "abc",
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       });
       var firstErr = true, okPosted = false;
       tiles.on("tileerror", function(e){
@@ -177,7 +180,7 @@ export function LeafletMap({
         originWhitelist={["*"]}
         // Match the tile origin so Android treats tile requests as same-origin
         // (a `localhost` baseUrl made Android block the tile downloads).
-        source={{ html: HTML, baseUrl: "https://basemaps.cartocdn.com/" }}
+        source={{ html: HTML, baseUrl: "https://tile.openstreetmap.org/" }}
         onMessage={onMessage}
         onLoadEnd={() => {
           if (ready.current) push();
