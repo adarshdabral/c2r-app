@@ -14,7 +14,7 @@ export const api = axios.create({
   // Without a timeout, an unreachable backend (e.g. a stale LAN IP in
   // EXPO_PUBLIC_API_URL) leaves requests pending forever and the UI spins
   // indefinitely. Fail fast so screens can surface a network error instead.
-  timeout: 15000,
+  timeout: 30000,
   headers: {
     "Content-Type": "application/json",
   },

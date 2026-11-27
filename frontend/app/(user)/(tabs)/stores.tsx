@@ -36,7 +36,11 @@ type PanelView = "list" | "map";
 export default function StoresDiscoveryScreen() {
   const router = useRouter();
   const c = useColors();
-  const { coords: userLocation, request: requestLocation } = useLocation();
+  const {
+    coords: userLocation,
+    loading: locationLoading,
+    request: requestLocation,
+  } = useLocation();
 
   const [center, setCenter] = useState<LatLng | null>(null);
   const [locating, setLocating] = useState(true);
@@ -213,10 +217,16 @@ export default function StoresDiscoveryScreen() {
           icon={StoreIcon}
           className="mb-3"
           right={
-            <Pressable onPress={useMyLocation} className="active:opacity-80">
+            <Pressable
+              onPress={useMyLocation}
+              disabled={locationLoading}
+              className="active:opacity-80"
+            >
               <View className="flex-row items-center gap-1.5 rounded-full bg-white/20 px-3 py-2">
                 <LocateFixed size={15} color="#fff" />
-                <Text className="text-[12.5px] font-semibold text-white">Locate me</Text>
+                <Text className="text-[12.5px] font-semibold text-white">
+                  {locationLoading ? "Locating…" : "Locate me"}
+                </Text>
               </View>
             </Pressable>
           }
